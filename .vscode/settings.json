@@ -1,0 +1,11 @@
+{
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+    "cmake.sourceDirectory": "${workspaceFolder}/code",
+    "cmake.buildDirectory": "${workspaceFolder}/build/mingw-${buildType}",
+    "cmake.generator": "Ninja",
+    "cmake.useCMakePresets": "never",
+    "cmake.configureSettings": {
+        "CMAKE_POLICY_VERSION_MINIMUM": "3.5"
+    }
+}

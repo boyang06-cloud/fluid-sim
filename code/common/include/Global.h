@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #ifndef GLOBAL_H
 #define GLOBAL_H
 #include <chrono>

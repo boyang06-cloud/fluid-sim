@@ -1,6 +1,6 @@
 /**
- * UI.cpp: ÓÃ»§½çÃæÖ÷ÀàÊµÏÖÎÄ¼ş
- * ÊµÏÖUIÏµÍ³µÄ³õÊ¼»¯ºÍÖ÷Ñ­»·
+ * UI.cpp: ç”¨æˆ·ç•Œé¢ä¸»ç±»å®ç°æ–‡ä»¶
+ * å®ç°UIç³»ç»Ÿçš„åˆå§‹åŒ–å’Œä¸»å¾ªç¯
  */
 
 #include "UI.h"
@@ -8,89 +8,89 @@
 namespace FluidSimulation {
 
     /**
-     * ¹¹Ôìº¯Êı
+     * æ„é€ å‡½æ•°
      */
     UI::UI() {
-        // ¹¹Ôìº¯Êı,ÎŞĞè³õÊ¼»¯
+        // æ„é€ å‡½æ•°,æ— éœ€åˆå§‹åŒ–
     }
 
     /**
-     * ÔËĞĞUIÖ÷Ñ­»·
-     * ³õÊ¼»¯´°¿Ú¡¢ImGui£¬²¢½øÈëÖ÷äÖÈ¾Ñ­»·
+     * è¿è¡ŒUIä¸»å¾ªç¯
+     * åˆå§‹åŒ–çª—å£ã€ImGuiï¼Œå¹¶è¿›å…¥ä¸»æ¸²æŸ“å¾ªç¯
      */
     void UI::run() {
-        // ³õÊ¼»¯ImGui
+        // åˆå§‹åŒ–ImGui
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
         ImGui::StyleColorsDark();
         ImGuiIO& io = ImGui::GetIO();
-        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;  // ÆôÓÃÍ£¿¿¹¦ÄÜ
+        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;  // å¯ç”¨åœé åŠŸèƒ½
         (void)io;
-        // ¼ÓÔØ¿ØÖÆÌ¨×ÖÌå
+        // åŠ è½½æ§åˆ¶å°å­—ä½“
         io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\consola.ttf", fontSize);
         
-        // ³õÊ¼»¯GLFW
+        // åˆå§‹åŒ–GLFW
         if (!glfwInit())
         {
             Glb::Logger::getInstance().addLog("GLFW initialization failed.");
             return;
         }
-        // ÉèÖÃOpenGL°æ±¾ºÍÅäÖÃ
+        // è®¾ç½®OpenGLç‰ˆæœ¬å’Œé…ç½®
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-        // ´´½¨´°¿Ú
+        // åˆ›å»ºçª—å£
         GLFWwindow* window = glfwCreateWindow(windowWidth, windowHeight, "Fluid Simulation System", NULL, NULL);
         if (!window) {
             Glb::Logger::getInstance().addLog("Fail to create window.");
             glfwTerminate();
             return;
         }
-        // ÉèÖÃÎªµ±Ç°ÉÏÏÂÎÄ
+        // è®¾ç½®ä¸ºå½“å‰ä¸Šä¸‹æ–‡
         glfwMakeContextCurrent(window);
 
-        // ³õÊ¼»¯GLAD
+        // åˆå§‹åŒ–GLAD
         if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
             Glb::Logger::getInstance().addLog("GLAD initialization failed.");
             return;
         }
         Glb::Logger::getInstance().addLog("GLFW and GLAD initialization succeeded.");
 
-        // ³õÊ¼»¯ImGuiµÄOpenGLºó¶Ë
+        // åˆå§‹åŒ–ImGuiçš„OpenGLåç«¯
         ImGui_ImplGlfw_InitForOpenGL(window, true);
         ImGui_ImplOpenGL3_Init("#version 330");
         ImGui_ImplOpenGL3_CreateDeviceObjects();
 
-        // ³õÊ¼»¯UI¹ÜÀíÆ÷
+        // åˆå§‹åŒ–UIç®¡ç†å™¨
         Manager::getInstance().init(window);
         Glb::Logger::getInstance().addLog("Start Main Render Loop...");
 
-        // Ö÷äÖÈ¾Ñ­»·
+        // ä¸»æ¸²æŸ“å¾ªç¯
         while (!glfwWindowShouldClose(window)) {
-            // ´¦ÀíÊÂ¼ş
+            // å¤„ç†äº‹ä»¶
             glfwPollEvents();
 
-            // Çå³ı»º³å
+            // æ¸…é™¤ç¼“å†²
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             
-            // ¿ªÊ¼ĞÂÒ»Ö¡
+            // å¼€å§‹æ–°ä¸€å¸§
             ImGui_ImplOpenGL3_NewFrame();
             ImGui_ImplGlfw_NewFrame();
             ImGui::NewFrame();
 
-            // ÏÔÊ¾ËùÓĞÊÓÍ¼
+            // æ˜¾ç¤ºæ‰€æœ‰è§†å›¾
             Manager::getInstance().displayViews();
 
-            // äÖÈ¾ImGui
+            // æ¸²æŸ“ImGui
             ImGui::Render();
             ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
-            // ½»»»»º³å
+            // äº¤æ¢ç¼“å†²
             glfwSwapBuffers(window);
         }
 
-        // ÇåÀí×ÊÔ´
+        // æ¸…ç†èµ„æº
         ImGui_ImplOpenGL3_Shutdown();
         ImGui_ImplGlfw_Shutdown();
         ImGui::DestroyContext();

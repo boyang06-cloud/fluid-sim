@@ -1,47 +1,47 @@
 /**
- * ProjectView.cpp: ÏîÄ¿ÊÓÍ¼ÊµÏÖÎÄ¼þ
- * ÏÔÊ¾ÏµÍ³ÈÕÖ¾ÐÅÏ¢
+ * ProjectView.cpp: é¡¹ç›®è§†å›¾å®žçŽ°æ–‡ä»¶
+ * æ˜¾ç¤ºç³»ç»Ÿæ—¥å¿—ä¿¡æ¯
  */
 
 #include "ProjectView.h"
 
 namespace FluidSimulation {
 	/**
-	 * Ä¬ÈÏ¹¹Ôìº¯Êý
+	 * é»˜è®¤æž„é€ å‡½æ•°
 	 */
 	ProjectView::ProjectView() {
-		// Ä¬ÈÏ¹¹Ôìº¯Êý
+		// é»˜è®¤æž„é€ å‡½æ•°
 	}
 
 	/**
-	 * ¹¹Ôìº¯Êý
-	 * @param window GLFW´°¿Ú
+	 * æž„é€ å‡½æ•°
+	 * @param window GLFWçª—å£
 	 */
 	ProjectView::ProjectView(GLFWwindow* window) {
-		// ±£´æ´°¿ÚÖ¸Õë
+		// ä¿å­˜çª—å£æŒ‡é’ˆ
 		this->window = window;
 	}
 
 	/**
-	 * ÏÔÊ¾ÏîÄ¿ÊÓÍ¼
-	 * ÏÔÊ¾ËùÓÐÏµÍ³ÈÕÖ¾ÏûÏ¢
+	 * æ˜¾ç¤ºé¡¹ç›®è§†å›¾
+	 * æ˜¾ç¤ºæ‰€æœ‰ç³»ç»Ÿæ—¥å¿—æ¶ˆæ¯
 	 */
 	void ProjectView::display() {
-		// ´´½¨ÏîÄ¿ÊÓÍ¼´°¿Ú
+		// åˆ›å»ºé¡¹ç›®è§†å›¾çª—å£
 		ImGui::Begin("Project", NULL, ImGuiWindowFlags_NoCollapse);
 
-		// ´´½¨¿É¹ö¶¯ÇøÓò
+		// åˆ›å»ºå¯æ»šåŠ¨åŒºåŸŸ
 		ImGui::BeginChild("ScrollingRegion", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
 
-		// ÏÔÊ¾ËùÓÐÈÕÖ¾ÏûÏ¢
+		// æ˜¾ç¤ºæ‰€æœ‰æ—¥å¿—æ¶ˆæ¯
 		for (const auto& message : Glb::Logger::getInstance().getLog()) {
-			// ÉèÖÃÈÕÖ¾ÎÄ±¾ÑÕÉ«Îª°×É«
+			// è®¾ç½®æ—¥å¿—æ–‡æœ¬é¢œè‰²ä¸ºç™½è‰²
 			ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
 			ImGui::TextWrapped("%s", message.c_str());
 			ImGui::PopStyleColor();
 		}
 
-		// Èç¹û¹ö¶¯µ½µ×²¿,×Ô¶¯ÏÔÊ¾×îÐÂÈÕÖ¾
+		// å¦‚æžœæ»šåŠ¨åˆ°åº•éƒ¨,è‡ªåŠ¨æ˜¾ç¤ºæœ€æ–°æ—¥å¿—
 		if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY())
 			ImGui::SetScrollHereY(1.0f);
 

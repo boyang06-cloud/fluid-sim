@@ -1,6 +1,6 @@
 /**
- * MACGrid2d.h: 2D MACÍø¸ñÍ·ÎÄ¼ş
- * ¶¨Òå»ùÓÚMAC£¨Marker-And-Cell£©¸ñÊ½µÄ2DÍø¸ñÊı¾İ½á¹¹
+ * MACGrid2d.h: 2D MACç½‘æ ¼å¤´æ–‡ä»¶
+ * å®šä¹‰åŸºäºMACï¼ˆMarker-And-Cellï¼‰æ ¼å¼çš„2Dç½‘æ ¼æ•°æ®ç»“æ„
  */
 
 #pragma once
@@ -17,9 +17,9 @@ namespace FluidSimulation
     namespace Eulerian2d
     {
         /**
-         * MACÍø¸ñÀà
-         * ´æ´¢Á÷ÌåµÄËÙ¶È¡¢ÃÜ¶È¡¢ÎÂ¶ÈµÈÎïÀíÁ¿
-         * MAC¸ñÊ½£ºËÙ¶È·ÖÁ¿´æ´¢ÔÚÍø¸ñÃæÖĞĞÄ£¬±êÁ¿´æ´¢ÔÚÍø¸ñµ¥ÔªÖĞĞÄ
+         * MACç½‘æ ¼ç±»
+         * å­˜å‚¨æµä½“çš„é€Ÿåº¦ã€å¯†åº¦ã€æ¸©åº¦ç­‰ç‰©ç†é‡
+         * MACæ ¼å¼ï¼šé€Ÿåº¦åˆ†é‡å­˜å‚¨åœ¨ç½‘æ ¼é¢ä¸­å¿ƒï¼Œæ ‡é‡å­˜å‚¨åœ¨ç½‘æ ¼å•å…ƒä¸­å¿ƒ
          */
         class MACGrid2d
         {
@@ -79,37 +79,37 @@ namespace FluidSimulation
             // pressure
             double getPressureCoeffBetweenCells(int i0, int j0, int i1, int j1);
             
-            // É¢¶È
+            // æ•£åº¦
             double getDivergence(int i, int j);
-            // É¢¶È
+            // æ•£åº¦
             double checkDivergence(int i, int j);
             bool checkDivergence();
 
             // Boussinesq Force
             double getBoussinesqForce(const glm::vec2 &pt);
 
-            float cellSize;             // Íø¸ñµ¥Ôª´óĞ¡
-            int dim[2];                 // Íø¸ñÎ¬¶È [¿í, ¸ß]
+            float cellSize;             // ç½‘æ ¼å•å…ƒå¤§å°
+            int dim[2];                 // ç½‘æ ¼ç»´åº¦ [å®½, é«˜]
 
-            Glb::GridData2dX mU;        // X·½ÏòËÙ¶È·ÖÁ¿
-            Glb::GridData2dY mV;        // Y·½ÏòËÙ¶È·ÖÁ¿
-            Glb::CubicGridData2d mD;    // ÃÜ¶È³¡
-            Glb::CubicGridData2d mT;    // ÎÂ¶È³¡
+            Glb::GridData2dX mU;        // Xæ–¹å‘é€Ÿåº¦åˆ†é‡
+            Glb::GridData2dY mV;        // Yæ–¹å‘é€Ÿåº¦åˆ†é‡
+            Glb::CubicGridData2d mD;    // å¯†åº¦åœº
+            Glb::CubicGridData2d mT;    // æ¸©åº¦åœº
 
-            Glb::GridData2d mSolid;     // ¹ÌÌå±ê¼Ç£¨1±íÊ¾¹ÌÌå£¬0±íÊ¾Á÷Ìå£©
+            Glb::GridData2d mSolid;     // å›ºä½“æ ‡è®°ï¼ˆ1è¡¨ç¤ºå›ºä½“ï¼Œ0è¡¨ç¤ºæµä½“ï¼‰
         };
 
 /**
- * ±éÀúËùÓĞÍø¸ñµ¥ÔªµÄºê
- * ÓÃÓÚ¿ìËÙ±éÀúÍø¸ñÖĞµÄËùÓĞµ¥Ôª
+ * éå†æ‰€æœ‰ç½‘æ ¼å•å…ƒçš„å®
+ * ç”¨äºå¿«é€Ÿéå†ç½‘æ ¼ä¸­çš„æ‰€æœ‰å•å…ƒ
  */
 #define FOR_EACH_CELL                                                \
     for (int j = 0; j < Eulerian2dPara::theDim2d[MACGrid2d::Y]; j++) \
         for (int i = 0; i < Eulerian2dPara::theDim2d[MACGrid2d::X]; i++)
 
 /**
- * ±éÀúËùÓĞÍø¸ñÏßµÄºê
- * ÓÃÓÚ±éÀúËÙ¶È·ÖÁ¿ËùÔÚµÄÍø¸ñÏß
+ * éå†æ‰€æœ‰ç½‘æ ¼çº¿çš„å®
+ * ç”¨äºéå†é€Ÿåº¦åˆ†é‡æ‰€åœ¨çš„ç½‘æ ¼çº¿
  */
 #define FOR_EACH_LINE                                                    \
     for (int j = 0; j < Eulerian2dPara::theDim2d[MACGrid2d::Y] + 1; j++) \

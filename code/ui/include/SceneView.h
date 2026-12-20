@@ -32,9 +32,9 @@ namespace FluidSimulation {
 
 		GLuint texture;
 
-		// ¼ì²âÊó±êÊÇ·ñÍ£ÁôÔÚäÖÈ¾½çÃæ
+		// æ£€æµ‹é¼ æ ‡æ˜¯å¦åœç•™åœ¨æ¸²æŸ“ç•Œé¢
 		bool isMouseHovering = false;
-		// Êó±êÍÏ¶¯×´Ì¬
+		// é¼ æ ‡æ‹–åŠ¨çŠ¶æ€
 		bool isLeftMouseDragging = false;
 		bool isRightMouseDragging = false;
 		double lastMouseX = 0.0;

@@ -15,4 +15,4 @@ include_directories("./include")
 target_link_libraries(eulerian3d common)
 
 # glfw
-target_link_libraries(eulerian3d "${PROJECT_SOURCE_DIR}/third_party/glfw/lib/glfw3.lib")
+target_link_libraries(eulerian3d ${FLUID_GLFW_LIBS})

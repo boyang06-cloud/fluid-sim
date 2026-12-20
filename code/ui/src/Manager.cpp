@@ -1,6 +1,6 @@
 /**
- * Manager.cpp: UI¹ÜÀíÆ÷ÊµÏÖÎÄ¼ş
- * ÊµÏÖUIÏµÍ³µÄ¹ÜÀíºÍÊÓÍ¼ÏÔÊ¾
+ * Manager.cpp: UIç®¡ç†å™¨å®ç°æ–‡ä»¶
+ * å®ç°UIç³»ç»Ÿçš„ç®¡ç†å’Œè§†å›¾æ˜¾ç¤º
  */
 
 #include "Manager.h"
@@ -8,55 +8,56 @@
 namespace FluidSimulation
 {
     /**
-     * ³õÊ¼»¯¹ÜÀíÆ÷
-     * ´´½¨ËùÓĞÊÓÍ¼²¢×¢²áÁ÷ÌåÄ£Äâ×é¼ş
-     * @param window GLFW´°¿Ú
+     * åˆå§‹åŒ–ç®¡ç†å™¨
+     * åˆ›å»ºæ‰€æœ‰è§†å›¾å¹¶æ³¨å†Œæµä½“æ¨¡æ‹Ÿç»„ä»¶
+     * @param window GLFWçª—å£
      */
     void Manager::init(GLFWwindow* window) {
-        // ±£´æ´°¿ÚÖ¸Õë
+        // ä¿å­˜çª—å£æŒ‡é’ˆ
         this->window = window;
 
-        // ´´½¨¸÷¸öÊÓÍ¼
+        // åˆ›å»ºå„ä¸ªè§†å›¾
         inspectorView = new InspectorView(window);
         projectView =  new ProjectView(window);
         sceneView = new SceneView(window);
 
-        // ´´½¨²¢×¢²áËùÓĞÁ÷ÌåÄ£Äâ×é¼ş
+        // åˆ›å»ºå¹¶æ³¨å†Œæ‰€æœ‰æµä½“æ¨¡æ‹Ÿç»„ä»¶
         int id = 0;
         methodComponents.push_back(new Lagrangian2d::Lagrangian2dComponent("Lagrangian 2d", id++));
         methodComponents.push_back(new Eulerian2d::Eulerian2dComponent("Eulerian 2d", id++));
         methodComponents.push_back(new Lagrangian3d::Lagrangian3dComponent("Lagrangian 3d", id++));
         methodComponents.push_back(new Eulerian3d::Eulerian3dComponent("Eulerian 3d", id++));
-        // TODO(optional): Ìí¼Ó¸ü¶àÄ£Äâ·½·¨
+        // TODO(optional): æ·»åŠ æ›´å¤šæ¨¡æ‹Ÿæ–¹æ³•
     }
 
     /**
-     * ÏÔÊ¾ËùÓĞÊÓÍ¼
-     * ÉèÖÃÍ£¿¿¿Õ¼ä²¢ÏÔÊ¾³¡¾°ÊÓÍ¼¡¢¼ìÊÓÆ÷ÊÓÍ¼ºÍÏîÄ¿ÊÓÍ¼
+     * æ˜¾ç¤ºæ‰€æœ‰è§†å›¾
+     * è®¾ç½®åœé ç©ºé—´å¹¶æ˜¾ç¤ºåœºæ™¯è§†å›¾ã€æ£€è§†å™¨è§†å›¾å’Œé¡¹ç›®è§†å›¾
      */
 	void Manager::displayViews() {
-        // ÉèÖÃÍ£¿¿¿Õ¼ä±êÖ¾
+        // è®¾ç½®åœé ç©ºé—´æ ‡å¿—
         ImGuiDockNodeFlags dockspace_flags = ImGuiDockNodeFlags_None;
         ImGui::DockSpaceOverViewport(nullptr, dockspace_flags);
 
-        // ÉèÖÃÖ÷ÌâÑÕÉ«
+        // è®¾ç½®ä¸»é¢˜é¢œè‰²
         ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(0.5f, 0.5f, 0.5f, 1.0f));
         ImGui::PushStyleColor(ImGuiCol_BorderShadow, ImVec4(0.5f, 0.5f, 0.5f, 1.0f));
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.1f, 0.1f, 0.1f, 1.0f));
         ImGui::PushStyleColor(ImGuiCol_TitleBg, ImVec4(0.2f, 0.2f, 0.2f, 1.0f));
         ImGui::PushStyleColor(ImGuiCol_TitleBgActive, ImVec4(0.3f, 0.3f, 0.3f, 1.0f));
 
-        // ÏÔÊ¾ËùÓĞÊÓÍ¼
+        // æ˜¾ç¤ºæ‰€æœ‰è§†å›¾
         sceneView->display();
         inspectorView->display();
         projectView->display();
+        ImGui::PopStyleColor(5);
 	}
 
     /**
-     * ÏÔÊ¾¹¤¾ßÀ¸
-     * TODO: ÊµÏÖ¹¤¾ßÀ¸¹¦ÄÜ
+     * æ˜¾ç¤ºå·¥å…·æ 
+     * TODO: å®ç°å·¥å…·æ åŠŸèƒ½
      */
     void Manager::displayToolBar() {
-        // TODO: ÊµÏÖ¹¤¾ßÀ¸
+        // TODO: å®ç°å·¥å…·æ 
     }
 }

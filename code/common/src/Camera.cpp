@@ -1,90 +1,91 @@
 /**
- * Camera.cpp: Ïà»úÀàÊµÏÖÎÄ¼ş
- * ÊµÏÖÏà»úµÄÒÆ¶¯¡¢Ğı×ª¡¢Ëõ·ÅºÍ¾ØÕó¼ÆËã
+ * Camera.cpp: ç›¸æœºç±»å®ç°æ–‡ä»¶
+ * å®ç°ç›¸æœºçš„ç§»åŠ¨ã€æ—‹è½¬ã€ç¼©æ”¾å’ŒçŸ©é˜µè®¡ç®—
  */
 
 #include "Camera.h"
+#include <cmath>
 #include <iostream>
 
 namespace Glb {
 
     /**
-     * ´¦ÀíÏà»úÒÆ¶¯
-     * @param offset Êó±êÒÆ¶¯Æ«ÒÆÁ¿
+     * å¤„ç†ç›¸æœºç§»åŠ¨
+     * @param offset é¼ æ ‡ç§»åŠ¨åç§»é‡
      */
     void Camera::ProcessMove(glm::vec2 offset) {
-        // ¸ù¾İÆ«ÒÆÁ¿ÒÆ¶¯Ïà»úÎ»ÖÃ
-        mPosition -= offset.x * mSensitiveX * mRight;  // ×óÓÒÒÆ¶¯
-        mPosition += offset.y * mSensitiveY * mUp;     // ÉÏÏÂÒÆ¶¯
+        // æ ¹æ®åç§»é‡ç§»åŠ¨ç›¸æœºä½ç½®
+        mPosition -= offset.x * mSensitiveX * mRight;  // å·¦å³ç§»åŠ¨
+        mPosition += offset.y * mSensitiveY * mUp;     // ä¸Šä¸‹ç§»åŠ¨
         UpdateView();
     }
 
     /**
-     * ´¦ÀíÏà»úĞı×ª
-     * @param offset Êó±êÒÆ¶¯Æ«ÒÆÁ¿
+     * å¤„ç†ç›¸æœºæ—‹è½¬
+     * @param offset é¼ æ ‡ç§»åŠ¨åç§»é‡
      */
     void Camera::ProcessRotate(glm::vec2 offset) {
-        // ´¦ÀíÏà»úĞı×ª
-        // ¸üĞÂÆ«º½½Ç,²¢±£³ÖÔÚ0-360¶ÈÖ®¼ä
-        mYaw = std::fmodf(mYaw - mSensitiveYaw * offset.x, 360.0f);
-        // ¸üĞÂ¸©Ñö½Ç,²¢ÏŞÖÆÔÚ-89.9µ½89.9¶ÈÖ®¼ä·ÀÖ¹ÍòÏò½ÚËÀËø
+        // å¤„ç†ç›¸æœºæ—‹è½¬
+        // æ›´æ–°åèˆªè§’,å¹¶ä¿æŒåœ¨0-360åº¦ä¹‹é—´
+        mYaw = std::fmod(mYaw - mSensitiveYaw * offset.x, 360.0f);
+        // æ›´æ–°ä¿¯ä»°è§’,å¹¶é™åˆ¶åœ¨-89.9åˆ°89.9åº¦ä¹‹é—´é˜²æ­¢ä¸‡å‘èŠ‚æ­»é”
         mPitch = glm::clamp(mPitch + mSensitivePitch * offset.y, -89.9f, 89.9f);
         UpdateView();
     }
 
     /**
-     * ´¦ÀíÏà»úËõ·Å£¨Ç°ºóÒÆ¶¯£©
-     * @param offset ¹öÂÖÆ«ÒÆÁ¿
+     * å¤„ç†ç›¸æœºç¼©æ”¾ï¼ˆå‰åç§»åŠ¨ï¼‰
+     * @param offset æ»šè½®åç§»é‡
      */
     void Camera::ProcessScale(float offset) {
-        // ´¦ÀíÏà»úËõ·Å(Ç°ºóÒÆ¶¯)
+        // å¤„ç†ç›¸æœºç¼©æ”¾(å‰åç§»åŠ¨)
         mPosition += offset * mSensitiveFront * mFront;
         UpdateView();
     }
 
     glm::mat4 Camera::GetView() {
-        // »ñÈ¡¹Û²ì¾ØÕó
+        // è·å–è§‚å¯ŸçŸ©é˜µ
         return glm::lookAt(mPosition, mPosition + mFront, mUp);
     }
 
     glm::mat4 Camera::GetProjection() {
-        // »ñÈ¡Í¶Ó°¾ØÕó
+        // è·å–æŠ•å½±çŸ©é˜µ
         return glm::perspective(glm::radians(fovyDeg), aspect, nearPlane, farPlane);
     }
 
     glm::vec3 Camera::GetUp() {
-        // »ñÈ¡Ïà»úÉÏ·½Ïò
+        // è·å–ç›¸æœºä¸Šæ–¹å‘
         return mUp;
     }
 
     glm::vec3 Camera::GetRight() {
-        // »ñÈ¡Ïà»úÓÒ·½Ïò
+        // è·å–ç›¸æœºå³æ–¹å‘
         return mRight;
     }
 
     glm::vec3 Camera::GetFront() {
-        // »ñÈ¡Ïà»úÇ°·½Ïò
+        // è·å–ç›¸æœºå‰æ–¹å‘
         return mFront;
     }
 
     glm::vec3 Camera::GetPosition() {
-        // »ñÈ¡Ïà»úÎ»ÖÃ
+        // è·å–ç›¸æœºä½ç½®
         return mPosition;
     }
 
     /**
-     * ¸üĞÂÊÓÍ¼¾ØÕó
-     * ¸ù¾İµ±Ç°Æ«º½½ÇºÍ¸©Ñö½ÇÖØĞÂ¼ÆËã·½ÏòÏòÁ¿
+     * æ›´æ–°è§†å›¾çŸ©é˜µ
+     * æ ¹æ®å½“å‰åèˆªè§’å’Œä¿¯ä»°è§’é‡æ–°è®¡ç®—æ–¹å‘å‘é‡
      */
     void Camera::UpdateView() {
-        // ¸üĞÂÏà»úµÄ·½ÏòÏòÁ¿
-        // ¼ÆËãÇ°·½ÏòÏòÁ¿
+        // æ›´æ–°ç›¸æœºçš„æ–¹å‘å‘é‡
+        // è®¡ç®—å‰æ–¹å‘å‘é‡
         mFront.x = std::cos(glm::radians(mPitch)) * std::cos(glm::radians(mYaw));
         mFront.y = std::cos(glm::radians(mPitch)) * std::sin(glm::radians(mYaw));
         mFront.z = std::sin(glm::radians(mPitch));
         mFront = -glm::normalize(mFront);
 
-        // ¼ÆËãÓÒ·½ÏòºÍÉÏ·½ÏòÏòÁ¿
+        // è®¡ç®—å³æ–¹å‘å’Œä¸Šæ–¹å‘å‘é‡
         mRight = glm::normalize(glm::cross(mFront, mWorldUp));
         mUp = glm::normalize(glm::cross(mRight, mFront));
     }

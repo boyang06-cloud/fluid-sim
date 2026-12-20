@@ -1,5 +1,6 @@
 #include "GridData3d.h"
 #include "Configure.h"
+#include <algorithm>
 
 namespace Glb
 {
@@ -124,9 +125,9 @@ namespace Glb
     glm::vec3 GridData3d::worldToSelf(const glm::vec3 &pt) const
     {
         glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        out[2] = std::min<double>(std::max<double>(0.0, pt[2] - cellSize * 0.5), mMax[2]);
         return out;
     }
 
@@ -174,9 +175,9 @@ namespace Glb
     glm::vec3 GridData3dX::worldToSelf(const glm::vec3 &pt) const
     {
         glm::vec3 out;
-        out[0] = min(max(0.0, pt[0]), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0]), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        out[2] = std::min<double>(std::max<double>(0.0, pt[2] - cellSize * 0.5), mMax[2]);
         return out;
     }
 
@@ -224,9 +225,9 @@ namespace Glb
     glm::vec3 GridData3dY::worldToSelf(const glm::vec3 &pt) const
     {
         glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1]), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1]), mMax[1]);
+        out[2] = std::min<double>(std::max<double>(0.0, pt[2] - cellSize * 0.5), mMax[2]);
         return out;
     }
 
@@ -275,9 +276,9 @@ namespace Glb
     glm::vec3 GridData3dZ::worldToSelf(const glm::vec3 &pt) const
     {
         glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2]), mMax[2]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        out[2] = std::min<double>(std::max<double>(0.0, pt[2]), mMax[2]);
         return out;
     }
 

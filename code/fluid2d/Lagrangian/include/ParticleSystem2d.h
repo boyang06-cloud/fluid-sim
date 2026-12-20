@@ -1,6 +1,6 @@
 /**
- * ParticleSystem2d.h: 2DÁ£×ÓÏµÍ³Í·ÎÄ¼ş
- * ¶¨Òå»ùÓÚÁ£×ÓµÄ2DÁ÷Ìå·ÂÕæÊı¾İ½á¹¹
+ * ParticleSystem2d.h: 2Dç²’å­ç³»ç»Ÿå¤´æ–‡ä»¶
+ * å®šä¹‰åŸºäºç²’å­çš„2Dæµä½“ä»¿çœŸæ•°æ®ç»“æ„
  */
 
 #pragma once
@@ -20,23 +20,23 @@ namespace FluidSimulation
     namespace Lagrangian2d
     {
         /**
-         * 2DÁ£×ÓĞÅÏ¢½á¹¹Ìå
-         * ´æ´¢Á£×ÓµÄÎïÀíÊôĞÔ
+         * 2Dç²’å­ä¿¡æ¯ç»“æ„ä½“
+         * å­˜å‚¨ç²’å­çš„ç‰©ç†å±æ€§
          */
         struct ParticleInfo2d
         {
-            alignas(8) glm::vec2 position;      // Î»ÖÃ
-            alignas(8) glm::vec2 velocity;      // ËÙ¶È
-            alignas(8) glm::vec2 accleration;    // ¼ÓËÙ¶È
-            alignas(4) float density;            // ÃÜ¶È
-            alignas(4) float pressure;          // Ñ¹Á¦
-            alignas(4) float pressDivDens2;      // Ñ¹Á¦³ıÒÔÃÜ¶ÈµÄÆ½·½
-            alignas(4) uint32_t blockId;         // ËùÊôÁ÷Ìå¿éID
+            alignas(8) glm::vec2 position;      // ä½ç½®
+            alignas(8) glm::vec2 velocity;      // é€Ÿåº¦
+            alignas(8) glm::vec2 accleration;    // åŠ é€Ÿåº¦
+            alignas(4) float density;            // å¯†åº¦
+            alignas(4) float pressure;          // å‹åŠ›
+            alignas(4) float pressDivDens2;      // å‹åŠ›é™¤ä»¥å¯†åº¦çš„å¹³æ–¹
+            alignas(4) uint32_t blockId;         // æ‰€å±æµä½“å—ID
         };
 
         /**
-         * 2DÁ£×ÓÏµÍ³Àà
-         * ¹ÜÀíËùÓĞÁ£×ÓµÄÎïÀíÊôĞÔºÍ¿Õ¼äË÷Òı
+         * 2Dç²’å­ç³»ç»Ÿç±»
+         * ç®¡ç†æ‰€æœ‰ç²’å­çš„ç‰©ç†å±æ€§å’Œç©ºé—´ç´¢å¼•
          */
         class ParticleSystem2d
         {
@@ -50,23 +50,23 @@ namespace FluidSimulation
             void updateBlockInfo();
 
         public:
-            // Á£×Ó²ÎÊı
+            // ç²’å­å‚æ•°
             float supportRadius = Lagrangian2dPara::supportRadius;
             float supportRadius2 = supportRadius * supportRadius;
             float particleRadius = Lagrangian2dPara::particleRadius;
             float particleDiameter = Lagrangian2dPara::particleDiameter;
             float particleVolume = particleDiameter * particleDiameter;
 
-            // ´æ´¢È«²¿Á£×ÓĞÅÏ¢
+            // å­˜å‚¨å…¨éƒ¨ç²’å­ä¿¡æ¯
             std::vector<ParticleInfo2d> particles;
 
-            // ÈİÆ÷²ÎÊı
+            // å®¹å™¨å‚æ•°
             glm::vec2 lowerBound = glm::vec2(FLT_MAX);
             glm::vec2 upperBound = glm::vec2(-FLT_MAX);
             glm::vec2 containerCenter = glm::vec2(0.0f);
             float scale = Lagrangian2dPara::scale;
             
-            // Block½á¹¹£¨¼ÓËÙÁÙ½üËÑË÷£©
+            // Blockç»“æ„ï¼ˆåŠ é€Ÿä¸´è¿‘æœç´¢ï¼‰
             glm::uvec2 blockNum = glm::uvec2(0);
             glm::vec2 blockSize = glm::vec2(0.0f);
             std::vector<glm::uvec2> blockExtens;

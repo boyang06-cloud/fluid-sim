@@ -1,6 +1,6 @@
 /**
- * SceneView.cpp: ³¡¾°ÊÓÍ¼ÊµÏÖÎÄ¼þ
- * ÊµÏÖäÖÈ¾½á¹ûÏÔÊ¾ºÍÊó±ê½»»¥
+ * SceneView.cpp: åœºæ™¯è§†å›¾å®žçŽ°æ–‡ä»¶
+ * å®žçŽ°æ¸²æŸ“ç»“æžœæ˜¾ç¤ºå’Œé¼ æ ‡äº¤äº’
  */
 
 #include "SceneView.h"
@@ -8,25 +8,25 @@
 namespace FluidSimulation {
 
 	/**
-	 * Ä¬ÈÏ¹¹Ôìº¯Êý
+	 * é»˜è®¤æž„é€ å‡½æ•°
 	 */
 	SceneView::SceneView() {
 
 	}
 
 	/**
-	 * ¹¹Ôìº¯Êý
-	 * @param window GLFW´°¿Ú
+	 * æž„é€ å‡½æ•°
+	 * @param window GLFWçª—å£
 	 */
 	SceneView::SceneView(GLFWwindow* window) {
 		this->window = window;
         glfwMakeContextCurrent(window);
-        texture = -1;   // ³õÊ¼»¯Îª-1£¬±íÊ¾ÎÞÎÆÀí
+        texture = -1;   // åˆå§‹åŒ–ä¸º-1ï¼Œè¡¨ç¤ºæ— çº¹ç†
 	}
 
 	/**
-	 * ÏÔÊ¾³¡¾°ÊÓÍ¼
-	 * »æÖÆäÖÈ¾ÎÆÀí²¢´¦ÀíÊó±ê½»»¥£¨Ðý×ª¡¢ÒÆ¶¯¡¢Ëõ·ÅÏà»ú£©
+	 * æ˜¾ç¤ºåœºæ™¯è§†å›¾
+	 * ç»˜åˆ¶æ¸²æŸ“çº¹ç†å¹¶å¤„ç†é¼ æ ‡äº¤äº’ï¼ˆæ—‹è½¬ã€ç§»åŠ¨ã€ç¼©æ”¾ç›¸æœºï¼‰
 	 */
 	void SceneView::display() {
 

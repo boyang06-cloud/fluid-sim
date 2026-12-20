@@ -13,4 +13,4 @@ target_include_directories(lagrangian2d PRIVATE "./include")
 target_link_libraries(lagrangian2d common)
 
 # glfw
-target_link_libraries(lagrangian2d "${PROJECT_SOURCE_DIR}/third_party/glfw/lib/glfw3.lib")
+target_link_libraries(lagrangian2d ${FLUID_GLFW_LIBS})

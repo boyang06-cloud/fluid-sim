@@ -2,17 +2,17 @@
 #ifndef __INSPECTOR_VIEW_H__
 #define __INSPECTOR_VIEW_H__
 
-// OpenGLÏà¹ØÍ·ÎÄ¼ş
+// OpenGLç›¸å…³å¤´æ–‡ä»¶
 #include "glad/glad.h"
 #include "glfw3.h"
 
-// ImGuiÏà¹ØÍ·ÎÄ¼ş
+// ImGuiç›¸å…³å¤´æ–‡ä»¶
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 
-// ÏîÄ¿Ïà¹ØÍ·ÎÄ¼ş
+// é¡¹ç›®ç›¸å…³å¤´æ–‡ä»¶
 #include "Configure.h"
 #include "Manager.h"
 #include "Logger.h"
@@ -21,19 +21,19 @@
 #include <string>
 
 namespace FluidSimulation {
-	// ¼ìÊÓÆ÷ÊÓÍ¼Àà
-	// ¸ºÔğÏÔÊ¾ºÍ±à¼­µ±Ç°Á÷ÌåÄ£Äâ·½·¨µÄ²ÎÊı
+	// æ£€è§†å™¨è§†å›¾ç±»
+	// è´Ÿè´£æ˜¾ç¤ºå’Œç¼–è¾‘å½“å‰æµä½“æ¨¡æ‹Ÿæ–¹æ³•çš„å‚æ•°
 	class InspectorView {
 	private:
-		GLFWwindow* window;	// GLFW´°¿Ú
-		ImVec2 pos;			// ÊÓÍ¼Î»ÖÃ
+		GLFWwindow* window;	// GLFWçª—å£
+		ImVec2 pos;			// è§†å›¾ä½ç½®
 
 	public:
-		int showID;			// ÊÇ·ñÏÔÊ¾×é¼şID
+		int showID;			// æ˜¯å¦æ˜¾ç¤ºç»„ä»¶ID
 
 		InspectorView();
 		InspectorView(GLFWwindow* window);
-		void display();		// ÏÔÊ¾²ÎÊı±à¼­Ãæ°å
+		void display();		// æ˜¾ç¤ºå‚æ•°ç¼–è¾‘é¢æ¿
 	};
 }
 

@@ -2,21 +2,21 @@
 
 namespace Glb {
 
-	// ¶¨ÒåÈİÆ÷µÄ¶¥µãÊı¾İ
+	// å®šä¹‰å®¹å™¨çš„é¡¶ç‚¹æ•°æ®
 	GLfloat vertices[] = {
-		// Ç°ÃæËÄ¸ö¶¥µã
+		// å‰é¢å››ä¸ªé¡¶ç‚¹
 		0.0f, 0.0f, 0.0f,
 		1.0f, 0.0f, 0.0f,
 		1.0f, 1.0f, 0.0f,
 		0.0f, 1.0f, 0.0f,
 
-		// ºóÃæËÄ¸ö¶¥µã
+		// åé¢å››ä¸ªé¡¶ç‚¹
 		0.0f, 0.0f, 1.0f,
 		1.0f, 0.0f, 1.0f,
 		1.0f, 1.0f, 1.0f,
 		0.0f, 1.0f, 1.0f,
 
-		// Á¬½ÓÇ°ºóÃæµÄ±ßµÄ¶¥µã
+		// è¿æ¥å‰åé¢çš„è¾¹çš„é¡¶ç‚¹
 		0.0f, 0.0f, 0.0f,
 		0.0f, 0.0f, 1.0f,
 		1.0f, 0.0f, 0.0f,
@@ -29,11 +29,11 @@ namespace Glb {
 
 	void Container::resetSize(float x, float y, float z)
 	{
-		// ÖØÖÃÈİÆ÷´óĞ¡
+		// é‡ç½®å®¹å™¨å¤§å°
 		this->x = x;
 		this->y = y;
 		this->z = z;
-		// ¸üĞÂ¶¥µãÊı¾İÒÔ·´Ó³ĞÂµÄ³ß´ç
+		// æ›´æ–°é¡¶ç‚¹æ•°æ®ä»¥åæ˜ æ–°çš„å°ºå¯¸
 		for (int i = 0; i < 48; i += 3) {
 			if (vertices[i] != 0) {
 				vertices[i] = x;
@@ -49,45 +49,45 @@ namespace Glb {
 
 	void Container::draw()
 	{
-		// °ó¶¨¶¥µãÊı×é¶ÔÏó
+		// ç»‘å®šé¡¶ç‚¹æ•°ç»„å¯¹è±¡
 		glBindVertexArray(VAO);
 		
-		// ÉèÖÃÏß¿í
+		// è®¾ç½®çº¿å®½
 		glLineWidth(2.0f);
-		// Ê¹ÓÃ×ÅÉ«Æ÷³ÌĞò
+		// ä½¿ç”¨ç€è‰²å™¨ç¨‹åº
 		shader->use();
-		// ÉèÖÃ¹Û²ìºÍÍ¶Ó°¾ØÕó
+		// è®¾ç½®è§‚å¯Ÿå’ŒæŠ•å½±çŸ©é˜µ
 		shader->setMat4("view", Glb::Camera::getInstance().GetView());
 		shader->setMat4("projection", Glb::Camera::getInstance().GetProjection());
 
-		// »æÖÆÇ°ºóÃæµÄ±ß¿ò
+		// ç»˜åˆ¶å‰åé¢çš„è¾¹æ¡†
 		glDrawArrays(GL_LINE_LOOP, 0, 4);
 		glDrawArrays(GL_LINE_LOOP, 4, 4);
 
-		// »æÖÆÁ¬½ÓÇ°ºóÃæµÄ±ß
+		// ç»˜åˆ¶è¿æ¥å‰åé¢çš„è¾¹
 		for (int i = 8; i < 16; i += 2) {
 			glDrawArrays(GL_LINES, i, 2);
 		}
 
-		// ½â°ó¶¥µãÊı×é¶ÔÏó
+		// è§£ç»‘é¡¶ç‚¹æ•°ç»„å¯¹è±¡
 		glBindVertexArray(0);
 	}
 
 	void Container::init() {
-		// ¼ÓÔØ²¢±àÒë×ÅÉ«Æ÷
+		// åŠ è½½å¹¶ç¼–è¯‘ç€è‰²å™¨
 		std::string vertShaderPath = shaderPath + "/Line.vert";
 		std::string fragShaderPath = shaderPath + "/Line.frag";
 		shader = new Shader();
 		shader->buildFromFile(vertShaderPath, fragShaderPath);
 
-		// ´´½¨²¢ÉèÖÃ¶¥µã»º³å¶ÔÏó
+		// åˆ›å»ºå¹¶è®¾ç½®é¡¶ç‚¹ç¼“å†²å¯¹è±¡
 		glGenVertexArrays(1, &VAO);
 		glGenBuffers(1, &VBO);
 
 		glBindVertexArray(VAO);
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
 		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-		// ÉèÖÃ¶¥µãÊôĞÔÖ¸Õë
+		// è®¾ç½®é¡¶ç‚¹å±æ€§æŒ‡é’ˆ
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 		glEnableVertexAttribArray(0);
 		glBindVertexArray(0);

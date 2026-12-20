@@ -4,8 +4,8 @@
 #include <fstream>
 #include "Configure.h"
 
-// ÕâÊÇäÖÈ¾Æ÷µÄÖ÷ÒªÊµÏÖ,Éæ¼°OpenGLº¯ÊıµÄÊ¹ÓÃ
-// ÔÚÔÄ¶Á´ËÎÄ¼şÖ®Ç°,ÇëÈ·±£Äú¶ÔOpenGLÓĞ»ù±¾ÁË½â
+// è¿™æ˜¯æ¸²æŸ“å™¨çš„ä¸»è¦å®ç°,æ¶‰åŠOpenGLå‡½æ•°çš„ä½¿ç”¨
+// åœ¨é˜…è¯»æ­¤æ–‡ä»¶ä¹‹å‰,è¯·ç¡®ä¿æ‚¨å¯¹OpenGLæœ‰åŸºæœ¬äº†è§£
 
 namespace FluidSimulation
 {
@@ -17,30 +17,28 @@ namespace FluidSimulation
         {
         }
 
-        // ³õÊ¼»¯äÖÈ¾Æ÷
+        // åˆå§‹åŒ–æ¸²æŸ“å™¨
         int32_t Renderer::init()
         {
-            extern std::string shaderPath;
-
-            // ¼ÓÔØ²¢±àÒëÁ£×Ó×ÅÉ«Æ÷
+            // åŠ è½½å¹¶ç¼–è¯‘ç²’å­ç€è‰²å™¨
             std::string particleVertShaderPath = shaderPath + "/DrawParticles2d.vert";
             std::string particleFragShaderPath = shaderPath + "/DrawParticles2d.frag";
             shader = new Glb::Shader();
             shader->buildFromFile(particleVertShaderPath, particleFragShaderPath);
 
-            // Éú³É¶¥µãÊı×é¶ÔÏó(VAO)
+            // ç”Ÿæˆé¡¶ç‚¹æ•°ç»„å¯¹è±¡(VAO)
             glGenVertexArrays(1, &VAO);
-            // Éú³ÉÎ»ÖÃµÄ¶¥µã»º³å¶ÔÏó(VBO)
+            // ç”Ÿæˆä½ç½®çš„é¡¶ç‚¹ç¼“å†²å¯¹è±¡(VBO)
             glGenBuffers(1, &positionVBO);
-            // Éú³ÉÃÜ¶ÈµÄ¶¥µã»º³å¶ÔÏó(VBO)
+            // ç”Ÿæˆå¯†åº¦çš„é¡¶ç‚¹ç¼“å†²å¯¹è±¡(VBO)
             glGenBuffers(1, &densityVBO);
 
-            // Éú³ÉÖ¡»º³å¶ÔÏó(FBO)
+            // ç”Ÿæˆå¸§ç¼“å†²å¯¹è±¡(FBO)
             glGenFramebuffers(1, &FBO);
-            // °ó¶¨Ö¡»º³å
+            // ç»‘å®šå¸§ç¼“å†²
             glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 
-            // Éú³É²¢ÉèÖÃÎÆÀí
+            // ç”Ÿæˆå¹¶è®¾ç½®çº¹ç†
             glGenTextures(1, &textureID);
             glBindTexture(GL_TEXTURE_2D, textureID);
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, imageWidth, imageHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
@@ -50,16 +48,16 @@ namespace FluidSimulation
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
             glBindTexture(GL_TEXTURE_2D, 0);
 
-            // ½«ÎÆÀí¸½¼Óµ½Ö¡»º³å
+            // å°†çº¹ç†é™„åŠ åˆ°å¸§ç¼“å†²
             glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textureID, 0);
 
-            // Éú³ÉäÖÈ¾»º³å¶ÔÏó(RBO)
+            // ç”Ÿæˆæ¸²æŸ“ç¼“å†²å¯¹è±¡(RBO)
             glGenRenderbuffers(1, &RBO);
             glBindRenderbuffer(GL_RENDERBUFFER, RBO);
             glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, imageWidth, imageHeight);
             glBindRenderbuffer(GL_RENDERBUFFER, 0);
 
-            // ½«RBO¸½¼Óµ½Ö¡»º³å
+            // å°†RBOé™„åŠ åˆ°å¸§ç¼“å†²
             glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, RBO);
             if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
             {
@@ -67,59 +65,59 @@ namespace FluidSimulation
             }
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-            // ÉèÖÃÊÓ¿Ú´óĞ¡
+            // è®¾ç½®è§†å£å¤§å°
             glViewport(0, 0, imageWidth, imageHeight);
 
             return 0;
         }
 
-        // »æÖÆÁ£×ÓÏµÍ³
+        // ç»˜åˆ¶ç²’å­ç³»ç»Ÿ
         void Renderer::draw(ParticleSystem2d& ps)
         {
-            // °ó¶¨VAO
+            // ç»‘å®šVAO
             glBindVertexArray(VAO);
 
-            // °ó¶¨²¢¸üĞÂÎ»ÖÃVBO
+            // ç»‘å®šå¹¶æ›´æ–°ä½ç½®VBO
             glBindBuffer(GL_ARRAY_BUFFER, positionVBO);
             glBufferData(GL_ARRAY_BUFFER, ps.particles.size() * sizeof(ParticleInfo2d), ps.particles.data(), GL_STATIC_DRAW);
 
-            // ÉèÖÃÎ»ÖÃÊôĞÔ
+            // è®¾ç½®ä½ç½®å±æ€§
             glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(ParticleInfo2d), (void*)offsetof(ParticleInfo2d, position));
             glEnableVertexAttribArray(0);
 
-            // ÉèÖÃÃÜ¶ÈÊôĞÔ
+            // è®¾ç½®å¯†åº¦å±æ€§
             glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(ParticleInfo2d), (void*)offsetof(ParticleInfo2d, density));
             glEnableVertexAttribArray(1);
 
             glBindVertexArray(0);
 
-            // ±£´æÁ£×ÓÊıÁ¿
+            // ä¿å­˜ç²’å­æ•°é‡
             particleNum = ps.particles.size();
 
-            // °ó¶¨Ö¡»º³å¿ªÊ¼äÖÈ¾
+            // ç»‘å®šå¸§ç¼“å†²å¼€å§‹æ¸²æŸ“
             glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 
-            // Çå¿Õ»º³åÇø
+            // æ¸…ç©ºç¼“å†²åŒº
             glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
             glEnable(GL_DEPTH_TEST);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-            // ×¼±¸äÖÈ¾
+            // å‡†å¤‡æ¸²æŸ“
             glBindVertexArray(VAO);
             shader->use();
             shader->setFloat("scale", ps.scale);
 
-            // ÆôÓÃµã¾«Áé
+            // å¯ç”¨ç‚¹ç²¾çµ
             glEnable(GL_PROGRAM_POINT_SIZE);
 
-            // »æÖÆËùÓĞÁ£×Ó
+            // ç»˜åˆ¶æ‰€æœ‰ç²’å­
             glDrawArrays(GL_POINTS, 0, particleNum);
 
-            // ½â°óÖ¡»º³å
+            // è§£ç»‘å¸§ç¼“å†²
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
         }
 
-        // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
+        // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
         GLuint Renderer::getRenderedTexture()
         {
             return textureID;

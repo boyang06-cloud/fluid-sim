@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #ifndef __PARTICAL_SYSTEM_3D_H__
 #define __PARTICAL_SYSTEM_3D_H__
 

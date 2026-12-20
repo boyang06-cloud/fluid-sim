@@ -1,4 +1,4 @@
-﻿#include "ParticleSystem3d.h"
+#include "ParticleSystem3d.h"
 #include <iostream>
 #include <algorithm>
 #include <Global.h>

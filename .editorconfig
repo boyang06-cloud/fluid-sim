@@ -1,0 +1,4 @@
+root = true
+
+[*.{c,cc,cpp,cxx,h,hpp,hxx,inl,glsl,vert,frag}]
+charset = utf-8

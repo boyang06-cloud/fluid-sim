@@ -1,5 +1,6 @@
 #include "GridData2d.h"
 #include "Configure.h"
+#include <algorithm>
 
 namespace Glb
 {
@@ -103,8 +104,8 @@ namespace Glb
     glm::vec2 GridData2d::worldToSelf(const glm::vec2 &pt) const
     {
         glm::vec2 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1] - cellSize * 0.5), mMax[1]);
         return out;
     }
 
@@ -147,8 +148,8 @@ namespace Glb
     glm::vec2 GridData2dX::worldToSelf(const glm::vec2 &pt) const
     {
         glm::vec2 out;
-        out[0] = min(max(0.0, pt[0]), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0]), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1] - cellSize * 0.5), mMax[1]);
         return out;
     }
 
@@ -191,8 +192,8 @@ namespace Glb
     glm::vec2 GridData2dY::worldToSelf(const glm::vec2 &pt) const
     {
         glm::vec2 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1]), mMax[1]);
+        out[0] = std::min<double>(std::max<double>(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = std::min<double>(std::max<double>(0.0, pt[1]), mMax[1]);
         return out;
     }
 

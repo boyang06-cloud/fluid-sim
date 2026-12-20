@@ -16,5 +16,6 @@ target_link_libraries(ui lagrangian2d)
 target_link_libraries(ui eulerian2d)
 target_link_libraries(ui lagrangian3d)
 target_link_libraries(ui eulerian3d)
+target_link_libraries(ui common)
 
-target_link_libraries(ui "${PROJECT_SOURCE_DIR}/third_party/glfw/lib/glfw3.lib")
+target_link_libraries(ui ${FLUID_GLFW_LIBS})

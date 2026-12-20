@@ -1,5 +1,6 @@
 #include "MACGrid2d.h"
 #include "Configure.h"
+#include <algorithm>
 #include <math.h>
 #include <map>
 #include <stdio.h>
@@ -96,7 +97,7 @@ namespace FluidSimulation
         }
 
 
-        // ¼ÆËãÉ¢¶È
+        // è®¡ç®—æ•£åº¦
         double MACGrid2d::getDivergence(int i, int j)
         {
 
@@ -143,8 +144,8 @@ namespace FluidSimulation
             glm::vec2 vel = getVelocity(pt);
             glm::vec2 pos = pt - vel * (float)dt;
 
-            pos[0] = max(0.0, min((dim[0] - 1) * cellSize, pos[0]));
-            pos[1] = max(0.0, min((dim[1] - 1) * cellSize, pos[1]));
+            pos[0] = std::max<double>(0.0, std::min<double>((dim[0] - 1) * cellSize, pos[0]));
+            pos[1] = std::max<double>(0.0, std::min<double>((dim[1] - 1) * cellSize, pos[1]));
 
             int i, j;
             if (inSolid(pt, i, j))
@@ -162,7 +163,7 @@ namespace FluidSimulation
             return pos;
         }
 
-        // »ñÈ¡Ïà½»µÄ¾ßÌåÊ±¼ä
+        // è·å–ç›¸äº¤çš„å…·ä½“æ—¶é—´
         bool MACGrid2d::intersects(const glm::vec2 &wPos, const glm::vec2 &wDir, int i, int j, double &time)
         {
             glm::vec2 pos = getCenter(i, j);
@@ -354,7 +355,7 @@ namespace FluidSimulation
         double MACGrid2d::getPressureCoeffBetweenCells(
             int i, int j, int pi, int pj)
         {
-            // Í¬Ò»¸öcell
+            // åŒä¸€ä¸ªcell
             if (i == pi && j == pj) // self
             {
                 int numSolidNeighbors = (isSolidCell(i + 1, j) +
@@ -362,12 +363,12 @@ namespace FluidSimulation
                                          isSolidCell(i, j + 1) +
                                          isSolidCell(i, j - 1));
                 // Return number of non-solid boundaries around cel ij
-                return 4.0 - numSolidNeighbors; // ¶şÎ¬£¬4
+                return 4.0 - numSolidNeighbors; // äºŒç»´ï¼Œ4
             }
-            // Èç¹ûÁ½¸öÊÇÁÚ¾ÓÇÒºóÕßÎª¹ÌÌå£¬error
+            // å¦‚æœä¸¤ä¸ªæ˜¯é‚»å±…ä¸”åè€…ä¸ºå›ºä½“ï¼Œerror
             if (isNeighbor(i, j, pi, pj) && !isSolidCell(pi, pj))
                 return -1.0;
-            // ²»ÊÇÁÚ¾Ó
+            // ä¸æ˜¯é‚»å±…
             return 0.0;
         }
 
@@ -386,7 +387,7 @@ namespace FluidSimulation
         }
 
 
-        // È·±£ÔÚ½çÄÚ
+        // ç¡®ä¿åœ¨ç•Œå†…
         bool MACGrid2d::isValid(int i, int j, MACGrid2d::Direction d)
         {
             switch (d)

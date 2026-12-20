@@ -7,3 +7,5 @@ source_group("Header Files" FILES ${COMMON_HEADER_FILES})
 
 add_library(common STATIC "${COMMON_SOURCE_FILES}" "${COMMON_HEADER_FILES}")
 target_include_directories(common PRIVATE "./include")
+target_compile_definitions(common PRIVATE FLUID_SIM_RESOURCE_DIR="${PROJECT_SOURCE_DIR}/resources")
+target_link_libraries(common PUBLIC glad ${FLUID_GLFW_LIBS})

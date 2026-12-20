@@ -1,6 +1,6 @@
 /**
- * Renderer.h: 2DÅ·À­Á÷ÌåäÖÈ¾Æ÷Í·ÎÄ¼ş
- * ¸ºÔğ½«MACÍø¸ñÊı¾İäÖÈ¾µ½ÎÆÀí
+ * Renderer.h: 2Dæ¬§æ‹‰æµä½“æ¸²æŸ“å™¨å¤´æ–‡ä»¶
+ * è´Ÿè´£å°†MACç½‘æ ¼æ•°æ®æ¸²æŸ“åˆ°çº¹ç†
  */
 
 #pragma once
@@ -22,49 +22,49 @@
 namespace FluidSimulation {
 	namespace Eulerian2d {
 		/**
-		 * äÖÈ¾Æ÷Àà
-		 * ½«MACÍø¸ñµÄÃÜ¶È¡¢ÎÂ¶ÈµÈÊı¾İäÖÈ¾µ½ÎÆÀí
+		 * æ¸²æŸ“å™¨ç±»
+		 * å°†MACç½‘æ ¼çš„å¯†åº¦ã€æ¸©åº¦ç­‰æ•°æ®æ¸²æŸ“åˆ°çº¹ç†
 		 */
 		class Renderer {
 		public:
 			/**
-			 * ¹¹Ôìº¯Êı
-			 * ³õÊ¼»¯OpenGL×ÊÔ´ºÍ×ÅÉ«Æ÷
+			 * æ„é€ å‡½æ•°
+			 * åˆå§‹åŒ–OpenGLèµ„æºå’Œç€è‰²å™¨
 			 */
 			Renderer();
 
 			/**
-			 * »æÖÆÍø¸ñÊı¾İµ½ÎÆÀí
-			 * @param mGrid MACÍø¸ñÒıÓÃ
+			 * ç»˜åˆ¶ç½‘æ ¼æ•°æ®åˆ°çº¹ç†
+			 * @param mGrid MACç½‘æ ¼å¼•ç”¨
 			 */
 			void draw(MACGrid2d& mGrid);
 
 			/**
-			 * ¼ÓÔØÎÆÀí
+			 * åŠ è½½çº¹ç†
 			 */
 			void loadTexture();
 
 			/**
-			 * »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
-			 * @return OpenGLÎÆÀíID
+			 * è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
+			 * @return OpenGLçº¹ç†ID
 			 */
 			GLuint getTextureID();
 
 		private:
-			Glb::Shader* shader;      // ×ÅÉ«Æ÷³ÌĞò
+			Glb::Shader* shader;      // ç€è‰²å™¨ç¨‹åº
 			
-			float* data;              // ÎÆÀíÊı¾İ»º³åÇø
+			float* data;              // çº¹ç†æ•°æ®ç¼“å†²åŒº
 
-			GLuint VAO = 0;           // ¶¥µãÊı×é¶ÔÏó
-			GLuint VBO = 0;           // ¶¥µã»º³å¶ÔÏó
-			GLuint EBO = 0;           // Ë÷Òı»º³å¶ÔÏó
-			GLuint FBO = 0;           // Ö¡»º³å¶ÔÏó
-			GLuint RBO = 0;           // äÖÈ¾»º³å¶ÔÏó
+			GLuint VAO = 0;           // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
+			GLuint VBO = 0;           // é¡¶ç‚¹ç¼“å†²å¯¹è±¡
+			GLuint EBO = 0;           // ç´¢å¼•ç¼“å†²å¯¹è±¡
+			GLuint FBO = 0;           // å¸§ç¼“å†²å¯¹è±¡
+			GLuint RBO = 0;           // æ¸²æŸ“ç¼“å†²å¯¹è±¡
 
-			GLuint textureGridID = 0;  // Íø¸ñÎÆÀíID
-			GLuint texturePixelID = 0; // ÏñËØÎÆÀíID
+			GLuint textureGridID = 0;  // ç½‘æ ¼çº¹ç†ID
+			GLuint texturePixelID = 0; // åƒç´ çº¹ç†ID
 
-			GLuint smokeTexture = 0;    // ÑÌÎíÎÆÀíID
+			GLuint smokeTexture = 0;    // çƒŸé›¾çº¹ç†ID
 		};
 	}
 }
